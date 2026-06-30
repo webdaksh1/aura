@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted: #4b5563;
+  --border: #e5e5e5;
+  --accent: #000000;
+  --card: #fafafa;
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Playfair Display', "New York", Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: #a1a1aa;
+  --border: #262626;
+  --accent: #ffffff;
+  --card: #0a0a0a;
+}
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-draw-thread: drawThread 2s ease-in-out infinite;
+}
+
+@keyframes drawThread {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1000;
+  }
+}
+
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Department Styles */
+.dept-apparel {
+  font-family: var(--font-sans);
+}
+.dept-apparel h1, .dept-apparel h2, .dept-apparel .editorial-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.dept-kids {
+  font-family: var(--font-sans);
+}
+
+.dept-tech {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.light .glass-panel {
+  background: rgba(0, 0, 0, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Fabric Wind-Wave Simulation */
+@keyframes waveLoop {
+  0%, 100% {
+    transform: rotate(0deg) skew(0deg) scale(1);
+    filter: brightness(1);
+  }
+  25% {
+    transform: rotate(0.4deg) skewX(0.5deg) skewY(0.2deg) scale(1.01);
+    filter: brightness(1.03);
+  }
+  50% {
+    transform: rotate(-0.5deg) skewX(-0.5deg) skewY(-0.2deg) scale(1.015);
+    filter: brightness(0.97);
+  }
+  75% {
+    transform: rotate(0.3deg) skewX(0.3deg) skewY(0.1deg) scale(1.01);
+    filter: brightness(1.02);
+  }
+}
+
+.animate-wind-wave {
+  animation: waveLoop 6s ease-in-out infinite;
+}
+
+@keyframes windLineFlow {
+  0% {
+    transform: translateX(-200px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(600px);
+    opacity: 0;
+  }
+}
+
+.animate-wind-line {
+  animation: windLineFlow 2s linear infinite;
+}
+
